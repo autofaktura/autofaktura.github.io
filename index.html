@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Informacje o aplikacji AutoKSeF wspierającej obsługę faktur dla zamówień Allegro i ich przekazywanie do KSeF.">
+  <title>AutoKSeF — informacje o aplikacji</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --surface: #f6f7f9;
+      --foreground: #17202a;
+      --muted: #596573;
+      --border: #d7dde3;
+      --accent: #165d8f;
+      --accent-soft: #eaf3f9;
+      --code: #314355;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 10;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      background: var(--foreground);
+      color: #ffffff;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .shell {
+      width: min(100% - 40px, 1040px);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 48px;
+      padding-block: 72px 64px;
+    }
+
+    .eyebrow,
+    .section-label {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 7vw, 5.1rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.1vw, 1.28rem);
+      line-height: 1.6;
+    }
+
+    .version {
+      flex: 0 0 auto;
+      margin: 4px 0 0;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    main > section {
+      padding-block: 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .prose,
+    .section-intro { max-width: 800px; }
+
+    .prose p,
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .prose p + p { margin-top: 18px; }
+
+    .section-intro {
+      margin-top: -12px;
+      margin-bottom: 28px;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+    }
+
+    .workflow li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      min-width: 0;
+      padding: 26px 28px 26px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workflow li:nth-child(odd) {
+      padding-right: 30px;
+      border-right: 1px solid var(--border);
+    }
+
+    .workflow li:nth-child(even) { padding-left: 30px; }
+
+    .workflow p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .step-number {
+      color: var(--accent);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--foreground);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    td { color: var(--muted); }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    th:first-child,
+    td:first-child { width: 34%; }
+
+    code {
+      color: var(--code);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      min-width: 0;
+      padding: 22px 26px 22px 42px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .check-list li:nth-child(odd) { border-right: 1px solid var(--border); }
+
+    .check-list li::before {
+      position: absolute;
+      top: 22px;
+      left: 12px;
+      color: var(--accent);
+      content: "✓";
+      font-weight: 700;
+    }
+
+    .contact-box {
+      margin: 0;
+      border: 1px solid var(--border);
+    }
+
+    .contact-box > div {
+      display: grid;
+      grid-template-columns: minmax(180px, 28%) 1fr;
+    }
+
+    .contact-box > div + div { border-top: 1px solid var(--border); }
+
+    .contact-box dt,
+    .contact-box dd {
+      margin: 0;
+      padding: 18px 20px;
+    }
+
+    .contact-box dt {
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .contact-box dd {
+      color: var(--muted);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem;
+    }
+
+    .technical-note {
+      margin-block: 56px 72px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 24px 28px;
+    }
+
+    .technical-note h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .technical-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 24px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-inner p { margin: 0; }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .shell { width: min(100% - 28px, 1040px); }
+
+      .header-inner {
+        display: block;
+        padding-block: 52px 46px;
+      }
+
+      .version {
+        display: inline-block;
+        margin-top: 28px;
+      }
+
+      main > section { padding-block: 54px; }
+
+      .workflow,
+      .check-list { grid-template-columns: 1fr; }
+
+      .workflow li,
+      .workflow li:nth-child(odd),
+      .workflow li:nth-child(even) {
+        padding: 22px 0;
+        border-right: 0;
+      }
+
+      .check-list li:nth-child(odd) { border-right: 0; }
+
+      th:first-child,
+      td:first-child { width: auto; }
+
+      .contact-box > div { grid-template-columns: 1fr; }
+      .contact-box dd { border-top: 1px solid var(--border); }
+      .footer-inner { display: block; }
+      .footer-inner p + p { margin-top: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div>
+        <p class="eyebrow">Strona informacyjna aplikacji</p>
+        <h1>AutoKSeF</h1>
+        <p class="lead">Lokalna aplikacja dla systemu Windows wspierająca wystawianie faktur do zamówień z Allegro oraz ich obsługę w Krajowym Systemie e-Faktur.</p>
+      </div>
+      <p class="version" aria-label="Wersja aplikacji 1.0">Wersja 1.0</p>
+    </div>
+  </header>
+
+  <main id="tresc" class="shell">
+    <section aria-labelledby="o-aplikacji">
+      <p class="section-label">01 / Informacje</p>
+      <h2 id="o-aplikacji">O aplikacji</h2>
+      <div class="prose">
+        <p>AutoKSeF pomaga sprzedawcy obsługiwać cały proces fakturowania: od odczytania danych zamówienia w Allegro, przez utworzenie i sprawdzenie faktury, po przekazanie jej do KSeF i dołączenie końcowego PDF-u do właściwego zamówienia.</p>
+        <p>Aplikacja działa lokalnie na komputerze użytkownika. Na początku może pracować w trybie kontrolowanym, w którym każda faktura wymaga sprawdzenia i zatwierdzenia. Tryb automatyczny jest przeznaczony wyłącznie do standardowych przypadków spełniających wszystkie skonfigurowane reguły bezpieczeństwa.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="dzialanie">
+      <p class="section-label">02 / Proces</p>
+      <h2 id="dzialanie">Jak działa AutoKSeF</h2>
+      <ol class="workflow">
+        <li>
+          <span class="step-number" aria-hidden="true">01</span>
+          <div><h3>Pobranie zamówienia</h3><p>AutoKSeF pobiera przez Allegro REST API nowe i zmienione zamówienia, dla których kupujący poprosił o fakturę.</p></div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">02</span>
+          <div><h3>Utworzenie projektu</h3><p>Dane zamówienia są zapisywane lokalnie, a aplikacja tworzy projekt faktury zgodnie z ustawieniami sprzedawcy.</p></div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">03</span>
+          <div><h3>Walidacja dokumentu</h3><p>AutoKSeF przygotowuje i sprawdza dokument XML zgodny ze strukturą logiczną FA(3).</p></div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">04</span>
+          <div><h3>Wysłanie do KSeF</h3><p>Po zatwierdzeniu dokument jest przesyłany do wybranego środowiska KSeF, a aplikacja monitoruje wynik przetwarzania.</p></div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">05</span>
+          <div><h3>Utworzenie końcowego PDF-u</h3><p>Po przyjęciu faktury aplikacja zapisuje numer KSeF i UPO oraz przygotowuje końcowy plik PDF z wymaganymi oznaczeniami.</p></div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">06</span>
+          <div><h3>Dodanie faktury do Allegro</h3><p>Końcowy PDF jest dodawany wyłącznie do właściwego zamówienia w Allegro, a wynik operacji zostaje zweryfikowany.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="uprawnienia">
+      <p class="section-label">03 / Allegro API</p>
+      <h2 id="uprawnienia">Zakres dostępu do Allegro</h2>
+      <p class="section-intro">AutoKSeF korzysta wyłącznie z uprawnień potrzebnych do odczytania danych zamówienia i przekazania kupującemu gotowej faktury.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Uprawnienie</th><th scope="col">Sposób wykorzystania</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>allegro:api:orders:read</code></td>
+              <td>Odczyt zdarzeń i danych zamówienia niezbędnych do wystawienia faktury, w tym danych kupującego, płatności, dostawy i żądania faktury.</td>
+            </tr>
+            <tr>
+              <td><code>allegro:api:orders:write</code></td>
+              <td>Utworzenie informacji o fakturze i przesłanie końcowego pliku PDF do właściwego zamówienia. Aplikacja nie używa tego uprawnienia do zmiany realizacji zamówienia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="bezpieczenstwo">
+      <p class="section-label">04 / Zasady</p>
+      <h2 id="bezpieczenstwo">Kontrola i bezpieczeństwo</h2>
+      <ul class="check-list">
+        <li>Domyślny tryb kontrolowany pozwala sprawdzić fakturę przed jej wysłaniem.</li>
+        <li>Tryb automatyczny obejmuje wyłącznie opłacone, standardowe zamówienia bez ostrzeżeń.</li>
+        <li>Brakujące dane, nietypowe znaki, obca waluta, odrzucenie przez KSeF lub niejednoznaczny wynik połączenia zatrzymują dokument do ręcznej weryfikacji.</li>
+        <li>Aplikacja nie zmienia ofert, cen, stanów magazynowych ani sposobu realizacji zamówień w Allegro.</li>
+        <li>Dane robocze i archiwum są przechowywane lokalnie, a dane dostępowe są chronione mechanizmem Windows DPAPI.</li>
+        <li>Konfiguracje środowisk testowych i produkcyjnych są od siebie oddzielone.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="prywatnosc">
+      <p class="section-label">05 / Dane</p>
+      <h2 id="prywatnosc">Prywatność</h2>
+      <div class="prose">
+        <p>AutoKSeF przetwarza dane zamówień jedynie w zakresie potrzebnym do przygotowania, wysłania, zarchiwizowania i udostępnienia faktury. Dane są przekazywane do Allegro oraz KSeF tylko wtedy, gdy wymaga tego realizowana operacja.</p>
+        <p>Aplikacja nie sprzedaje danych i nie wykorzystuje ich do reklam. Ta strona informacyjna nie zawiera formularzy, reklam, narzędzi śledzących ani własnych plików cookie.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="kontakt">
+      <p class="section-label">06 / Kontakt</p>
+      <h2 id="kontakt">Kontakt</h2>
+      <p class="section-intro">W sprawach dotyczących działania aplikacji lub przetwarzania danych można skontaktować się z jej właścicielem.</p>
+      <dl class="contact-box">
+        <div>
+          <dt>Właściciel aplikacji</dt>
+          <dd>AUTO-NAPRAWA Andrzej Kozaczuk</dd>
+        </div>
+        <div>
+          <dt>Adres e-mail</dt>
+          <dd>andrzej-kozaczuk@wp.pl</dd>
+        </div>
+      </dl>
+    </section>
+
+    <aside class="technical-note" aria-labelledby="uwaga-techniczna">
+      <h2 id="uwaga-techniczna">Informacja techniczna</h2>
+      <p>Adres tej strony służy jako publiczny adres informacyjny aplikacji, między innymi w identyfikatorze User-Agent. Nie jest to adres przekierowania OAuth, panel logowania ani miejsce przechowywania danych dostępowych.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <p>AutoKSeF 1.0</p>
+      <p>Strona informacyjna aplikacji</p>
+    </div>
+  </footer>
+</body>
+</html>
